@@ -92,6 +92,7 @@ class MitraModel(AbstractModel):
         verbosity: int = 2,
         **kwargs,
     ):
+        print(len(X))  # Junming: added temporarily for debugging
         # TODO: Reset the number of threads based on the specified num_cpus
         need_to_reset_torch_threads = False
         torch_threads_og = None

@@ -166,6 +166,7 @@ class TabPFNV2Model(AbstractModel):
         verbosity: int = 2,
         **kwargs,
     ):
+        print(len(X))  # Junming: added temporarily for debugging
         try:
             from tabpfn.model import preprocessing
         except ImportError as err:

@@ -56,6 +56,9 @@ DEFAULT_CLASSES = 10
 DEFAULT_VALIDATION_SPLIT = 0.2
 USE_HF = True  # Use Hugging Face pretrained models if available
 
+# # # Junming: for debugging, set to False to load from specific local stored weights
+# USE_HF = False  # Use Hugging Face pretrained models if available
+
 class MitraBase(BaseEstimator):
     """Base class for Mitra models with common functionality."""
 

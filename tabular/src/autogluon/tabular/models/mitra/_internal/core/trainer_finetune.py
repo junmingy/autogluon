@@ -245,10 +245,20 @@ class TrainerFinetune(BaseEstimator):
 
     def predict(self, x_support: np.ndarray, y_support: np.ndarray, x_query: np.ndarray) -> np.ndarray:
 
-        x_support_transformed = self.preprocessor.transform_X(x_support)
-        x_query_transformed = self.preprocessor.transform_X(x_query)
-        y_support_transformed = self.preprocessor.transform_y(y_support)
+        # Junming: put the processing of support into the fit logic (to cache the transformed result)
+        # to call Mitra pre-processor, set enable_pre_process = True
+        enable_pre_process = False # True # False
+        if enable_pre_process:
+            x_support_transformed = self.preprocessor.transform_X(x_support)
+            x_query_transformed = self.preprocessor.transform_X(x_query)
+            y_support_transformed = self.preprocessor.transform_y(y_support)
+        else:
+            x_support_transformed = x_support
+            x_query_transformed = x_query
+            # y_support_transformed = y_support
+            y_support_transformed = self.preprocessor.transform_y(y_support)
 
+        print("enable_pre_process in Mitra: ", enable_pre_process)
         dataset = DatasetFinetune(
             self.cfg,
             x_support = x_support_transformed,
@@ -294,6 +304,8 @@ class TrainerFinetune(BaseEstimator):
                     y_hat = np.argmax(y_hat, axis=-1)
                     y_hat = (self.bins[y_hat] + self.bin_width / 2).cpu().numpy()
 
+                # if enable_pre_process:
+                #     y_hat = self.preprocessor.inverse_transform_y(y_hat)
                 y_hat = self.preprocessor.inverse_transform_y(y_hat)
                 y_pred_list.append(y_hat)
 
